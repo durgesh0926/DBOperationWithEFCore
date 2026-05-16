@@ -1,4 +1,7 @@
 
+using DBOperationWithEFCoreApp.Data;
+using Microsoft.EntityFrameworkCore;
+
 namespace DBOperationWithEFCoreApp
 {
     public class Program
@@ -6,10 +9,13 @@ namespace DBOperationWithEFCoreApp
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+            builder.Services.AddDbContext<AppDBContext>(options =>
+            {
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+            }); 
+			// Add services to the container.
 
-            // Add services to the container.
-
-            builder.Services.AddControllers();
+			builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
 
